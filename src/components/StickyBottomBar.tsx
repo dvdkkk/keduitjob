@@ -1,6 +1,6 @@
 import React from 'react';
 import { Sparkles, Phone, ArrowRight, Zap, Calculator } from 'lucide-react';
-import { handlePhoneClick } from '../utils/navigation';
+import { CONSULTATION_URL, handlePhoneClick } from '../utils/navigation';
 
 interface StickyBottomBarProps {
   onOpenApplication: () => void;
@@ -29,7 +29,7 @@ export const StickyBottomBar: React.FC<StickyBottomBarProps> = ({
           <span className="hidden md:inline-block text-gray-300 font-semibold">
             <strong className="inline-flex items-center gap-1.5 text-[#f7e7ce] font-extrabold bg-gradient-to-r from-[#ffe8c6] via-[#c5a47e] to-[#ffe8c6] bg-clip-text text-transparent animate-pulse drop-shadow-[0_0_10px_rgba(197,164,126,0.8)]">
               <Sparkles className="w-3.5 h-3.5 text-yellow-400 animate-bounce shrink-0" />
-              국취제 연계시 매월 최대 80만원씩 지원
+              국취제 연계시 매월 최대 30 ~ 80만원씩 지원
             </strong>
           </span>
         </div>
@@ -37,10 +37,12 @@ export const StickyBottomBar: React.FC<StickyBottomBarProps> = ({
         {/* Action Buttons */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <a
-            href="tel:1599-6529"
-            className="p-2 sm:px-3 sm:py-2 rounded-xl bg-[#151720] text-gray-300 hover:text-white border border-[#c5a47e]/30 text-xs font-semibold flex items-center gap-1 shadow-md active:scale-95 transition-all"
-            title="교육문의 (PC: 상담신청 / 모바일: 전화연결)"
-            onClick={handlePhoneClick}
+            href={CONSULTATION_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => handlePhoneClick(e, '1599-6529')}
+            className="p-2 sm:px-3 sm:py-2 rounded-xl bg-[#151720] text-gray-300 hover:text-white border border-[#c5a47e]/30 text-xs font-semibold flex items-center gap-1 shadow-md active:scale-95 transition-all cursor-pointer"
+            title="전화상담 1599-6529 (PC: 상담신청 / 모바일: 전화연결)"
           >
             <Phone className="w-4 h-4 text-[#c5a47e]" />
             <span className="hidden sm:inline">1599-6529</span>
